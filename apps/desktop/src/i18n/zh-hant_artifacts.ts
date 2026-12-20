@@ -1,4 +1,5 @@
 import type { TranslationOverrides } from './define-locale'
+import { zhHantReportExport } from './zh-hant_report_export'
 
 export const zhHantArtifacts = {
   artifacts: {
@@ -58,6 +59,8 @@ export const zhHantArtifacts = {
 
   preview: {
     tab: '預覽',
+    pin: '固定到工作區',
+    unpin: '從工作區取消固定',
     closePane: '關閉預覽窗格',
     loading: '正在載入預覽',
     unavailable: '預覽不可用',
@@ -79,15 +82,16 @@ export const zhHantArtifacts = {
     binaryTitle: '這看起來像二進位檔案',
     binaryBody: label => `預覽 ${label} 可能會顯示無法讀取的文字。`,
     largeTitle: '此檔案較大',
-    largeBody: (label, size) => `${label} 大小為 ${size}。Hermes 只會顯示前 512 KB。`,
+    largeBody: (label, size) => `${label} 大小為 ${size}。載入大檔案可能需要片刻。`,
     previewAnyway: '仍然預覽',
-    truncated: '顯示前 512 KB。',
+    truncated: '預覽已依大小上限截斷。',
     noInlineTitle: '沒有行內預覽',
     noInlineBody: mimeType => `${mimeType || '此檔案類型'} 仍可作為脈絡附件。`,
     edit: '編輯',
     editing: '編輯中',
     unsavedChanges: '未儲存的變更',
     saveFailed: message => `無法儲存：${message}`,
+    saveScopeChanged: '請切換回原本的連線和設定檔以儲存此草稿。',
     diskChangedTitle: '檔案已在磁碟上變更',
     diskChangedBody: '此檔案自開啟以來已變更。用你的版本覆寫，還是放棄你的編輯並重新載入？',
     overwrite: '覆寫',
@@ -113,6 +117,7 @@ export const zhHantArtifacts = {
       sentMessage: count => `已將 ${count} 條記錄新增至輸入框`
     },
     web: {
+      embeddedPreviewHint: '部分網站不允許嵌入式預覽。請在瀏覽器分頁中開啟原始頁面。',
       appFailedToBoot: '預覽應用程式啟動失敗',
       serverNotFound: '找不到伺服器',
       remoteLoopback:
@@ -153,7 +158,18 @@ export const zhHantArtifacts = {
       loadFailedConsole: (code, message) => `載入失敗${code ? ` (${code})` : ''}：${message}`,
       unreachableDescription: '無法連線至預覽頁面。',
       openTarget: url => `開啟 ${url}`,
-      fallbackTitle: '預覽'
-    }
+      fallbackTitle: '預覽',
+      vaultFill: '填入已儲存的登入資訊',
+      vaultTitle: site => `${site} 的已儲存登入資訊`,
+      vaultLoading: '正在載入已儲存的登入資訊…',
+      vaultEmpty: '此網站沒有已儲存的登入資訊',
+      vaultUnlock: name => `解鎖 ${name}`,
+      vaultOpenSettings: '開啟憑證保險庫設定',
+      vaultFilled: label => `已填入 ${label}。請檢查表單，然後登入。`,
+      vaultFillFailed: '無法填入登入資訊',
+      vaultLoadFailed: '無法載入已儲存的登入資訊',
+      vaultPageNotReady: '頁面仍在載入。載入完成後請再試一次。'
+    },
+    reportExport: zhHantReportExport
   }
 } satisfies Pick<TranslationOverrides, 'artifacts' | 'artifactCard' | 'artifactPreview' | 'preview'>
